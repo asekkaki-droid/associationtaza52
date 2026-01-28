@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة معرض الصور{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">لوحة التحكم</a></li>
+                <li class="breadcrumb-item active">إدارة المعرض</li>
+            </ol>
+        </nav>
+        <a href="{{ url_for('main.add_gallery_item') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>إضافة صورة جديدة
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for item in items %}
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm position-relative gallery-admin-card">
+                        <img src="{{ url_for('static', filename='uploads/gallery/' + item.media_file) }}"
+                            class="card-img-top rounded" style="height: 200px; object-fit: cover;">
+                        <div class="card-body p-2 d-flex justify-content-between align-items-center">
+                            <small class="text-truncate" title="{{ item.title }}">{{ item.title or 'بدون عنوان'
+                                }}</small>
+                            <form action="{{ url_for('main.delete_gallery_item', gallery_id=item.id) }}" method="POST"
+                                onsubmit="return confirm('هل أنت متأكد من حذف هذه الصورة؟');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center py-5 text-muted">
+                    <i class="fas fa-images fa-3x mb-3 d-block"></i>
+                    المعرض فارغ حالياً
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .gallery-admin-card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

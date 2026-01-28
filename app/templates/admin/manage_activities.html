@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الأنشطة{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">لوحة التحكم</a></li>
+                <li class="breadcrumb-item active">إدارة الأنشطة</li>
+            </ol>
+        </nav>
+        <a href="{{ url_for('main.add_activity') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>إضافة نشاط جديد
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4" style="width: 80px;">الصورة</th>
+                            <th>العنوان</th>
+                            <th>التاريخ</th>
+                            <th class="text-end pe-4">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in activities %}
+                        <tr>
+                            <td class="ps-4">
+                                {% if item.image_file and item.image_file != 'default.jpg' %}
+                                <img src="{{ url_for('static', filename='uploads/activities/' + item.image_file) }}"
+                                    class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                                {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                    style="width: 50px; height: 50px;">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <h6 class="mb-0">{{ item.title }}</h6>
+                            </td>
+                            <td>
+                                <small class="text-muted">{{ item.date.strftime('%d/%m/%Y') }}</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{{ url_for('main.edit_activity', activity_id=item.id) }}"
+                                    class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form action="{{ url_for('main.delete_activity', activity_id=item.id) }}" method="POST"
+                                    class="d-inline" onsubmit="return confirm('هل أنت متأكد من حذف هذا النشاط؟');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">
+                                <i class="fas fa-calendar-alt fa-3x mb-3 d-block"></i>
+                                لا توجد أنشطة حالياً
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

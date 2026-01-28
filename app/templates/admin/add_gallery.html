@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}إضافة صورة للمعرض{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">لوحة التحكم</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('main.manage_gallery') }}">إدارة المعرض</a></li>
+                    <li class="breadcrumb-item active">إضافة صورة</li>
+                </ol>
+            </nav>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary">
+                        <i class="fas fa-images me-2"></i>إضافة صورة جديدة للمعرض
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="title" class="form-label">عنوان الصورة (اختياري)</label>
+                            <input type="text" class="form-control" id="title" name="title"
+                                placeholder="مثلاً: صورة من النشاط السنوي...">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="image" class="form-label">اختر الصورة</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary px-5">رفع الصورة</button>
+                            <a href="{{ url_for('main.manage_gallery') }}" class="btn btn-outline-secondary">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

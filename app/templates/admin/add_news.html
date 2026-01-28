@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title if title else 'إضافة مقال جديد' }}{% endblock %}
+
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">لوحة التحكم</a></li>
+                    <li class="breadcrumb-item active">{{ title if title else 'إضافة مقال جديد' }}</li>
+                </ol>
+
+            </nav>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary">
+                        <i class="fas fa-pen-nib me-2"></i>{{ title if title else 'كتابة مقال جديد' }}
+                    </h4>
+
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+
+                        <div class="mb-4">
+                            <label for="title" class="form-label">عنوان المقال</label>
+                            <input type="text" class="form-control" id="title" name="title" required
+                                value="{{ news_item.title if news_item else '' }}"
+                                placeholder="أدخل عنوان المقال هنا...">
+                        </div>
+
+
+                        <div class="mb-4">
+                            <label for="content" class="form-label">محتوى المقال</label>
+                            <textarea class="form-control" id="content" name="content" rows="10" required
+                                placeholder="اكتب تفاصيل المقال هنا...">{{ news_item.content if news_item else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="image" class="form-label">صورة المقال</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            {% if news_item and news_item.image_file %}
+                            <div class="mt-2 text-muted small">
+                                الصورة الحالية: {{ news_item.image_file }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('main.manage_news') }}"
+                                class="btn btn-outline-secondary me-md-2">إلغاء</a>
+                            <button type="submit" class="btn btn-primary px-5">{{ 'تحديث المقال' if news_item else 'نشر
+                                المقال' }}</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

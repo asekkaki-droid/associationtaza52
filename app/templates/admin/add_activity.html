@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title if title else 'إضافة نشاط جديد' }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">لوحة التحكم</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('main.manage_activities') }}">إدارة الأنشطة</a></li>
+                    <li class="breadcrumb-item active">{{ title if title else 'إضافة نشاط جديد' }}</li>
+                </ol>
+            </nav>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary">
+                        <i class="fas fa-calendar-alt me-2"></i>{{ title if title else 'تسجيل نشاط جديد' }}
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="title" class="form-label">عنوان النشاط</label>
+                            <input type="text" class="form-control" id="title" name="title" required
+                                value="{{ activity.title if activity else '' }}" placeholder="أدخل عنوان النشاط هنا...">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="description" class="form-label">وصف النشاط</label>
+                            <textarea class="form-control" id="description" name="description" rows="10" required
+                                placeholder="اكتب تفاصيل النشاط هنا...">{{ activity.description if activity else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="image" class="form-label">صورة النشاط</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            {% if activity and activity.image_file %}
+                            <div class="mt-2 text-muted small">
+                                الصورة الحالية: {{ activity.image_file }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('main.manage_activities') }}"
+                                class="btn btn-outline-secondary me-md-2">إلغاء</a>
+                            <button type="submit" class="btn btn-primary px-5">{{ 'تحديث النشاط' if activity else 'نشر
+                                النشاط' }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
